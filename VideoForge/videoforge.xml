@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>VideoForge</Name>
+  <Repository>ghcr.io/jessielw/videoforge:latest</Repository>
+  <Registry>https://ghcr.io</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/jessielw/VideoForge/issues</Support>
+  <Project>https://github.com/jessielw/VideoForge</Project>
+  <ReadMe>https://jessielw.github.io/VideoForge/</ReadMe>
+  <Overview>VideoForge is a self-hosted video encoding and media processing application with a modern web interface for configuring encoding workflows, managing batch jobs, and processing media files.</Overview>
+  <Category>MediaApp:Video</Category>
+  <WebUI>http://[IP]:[PORT:8765]</WebUI>
+  <Icon>https://raw.githubusercontent.com/jessielw/VideoForge/051f19d71b107b64e649e22a5ff4951486a411c6/frontend/public/favicon.png</Icon>
+
+  <Config Name="Appdata" Target="/data" Default="/mnt/user/appdata/videoforge" Mode="rw" Description="Persistent application data and settings." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/videoforge</Config>
+
+  <Config Name="WebUI Port" Target="8765" Default="8765" Mode="tcp" Description="Port used to access the VideoForge web interface." Type="Port" Display="always" Required="true" Mask="false">8765</Config>
+
+  <Config Name="Tools Directory" Target="/tools" Default="/mnt/user/appdata/videoforge/tools" Mode="rw" Description="Directory for external media processing tools." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/videoforge/tools</Config>
+
+  <Config Name="Downloads Directory" Target="/downloads" Default="" Mode="rw" Description="Optional directory containing downloaded media files." Type="Path" Display="always" Required="false" Mask="false"/>
+
+  <Config Name="Encoding Directory" Target="/encoding" Default="" Mode="rw" Description="Directory containing media files to be processed by VideoForge." Type="Path" Display="always" Required="false" Mask="false"/>
+
+  <Config Name="Allowed Host" Target="VIDEOFORGE_ALLOW_HOST" Default="" Mode="" Description="Additional hostname or IP address permitted to access VideoForge, if required." Type="Variable" Display="always" Required="false" Mask="false"/>
+
+  <Config Name="Plugin Management" Target="VIDEOFORGE_PLUGIN_MANAGEMENT" Default="false|true" Mode="" Description="Enable plugin management within VideoForge." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID used by the container." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID used by the container." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+
+  <Config Name="UMASK" Target="UMASK" Default="002" Mode="" Description="Default file creation permission mask." Type="Variable" Display="advanced" Required="false" Mask="false">002</Config>
+</Container>
